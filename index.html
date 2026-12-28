@@ -145,6 +145,12 @@
       margin-top: 2rem;
       font-size: 0.95rem;
     }
+    .email-link {
+      color: var(--accent-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .email-link:hover { text-decoration: underline; }
     footer {
       text-align: center;
       padding: 2rem 5%;
@@ -180,12 +186,12 @@
       <div class="card">
         <div class="step-num">1</div>
         <h3>Pick Your Budget</h3>
-        <p style="color:#9ca3af;margin-top:0.4rem;">Tell me your budget and favorite games, or send over a parts list you already picked out.</p>
+        <p style="color:#9ca3af;margin-top:0.4rem;">Email your budget and favorite games, or send over a parts list you already picked out.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
         <h3>Order Your Parts</h3>
-        <p style="color:#9ca3af;margin-top:0.4rem;">You order the parts directly (or pay 100% of parts upfront with parent approval before ordering).</p>
+        <p style="color:#9ca3af;margin-top:0.4rem;">You order the parts directly (or pay 100% of parts upfront with parent/guardian approval before ordering).</p>
       </div>
       <div class="card">
         <div class="step-num">3</div>
@@ -195,7 +201,7 @@
       <div class="card">
         <div class="step-num">4</div>
         <h3>Safe Local Handoff</h3>
-        <p style="color:#9ca3af;margin-top:0.4rem;">Meet up off school grounds with parent awareness to pick up your finished PC plus all original boxes.</p>
+        <p style="color:#9ca3af;margin-top:0.4rem;">Parent/guardian-supervised meetup at a safe public location off school grounds with all original boxes returned.</p>
       </div>
     </div>
   </section>
@@ -243,7 +249,7 @@
     </div>
 
     <div class="rules">
-      <strong>Client &amp; Parent Policy:</strong> Clients pay 100% of component costs upfront (or drop off sealed boxes). Every part keeps its official manufacturer warranty (AMD, Intel, NVIDIA, MSI, Corsair, etc.). All client meetups happen off school property at a safe public or home location with parent approval.
+      <strong>Client &amp; Parent Policy:</strong> Clients pay 100% of component costs upfront (or supply sealed boxes). Every part keeps its official manufacturer warranty (AMD, Intel, NVIDIA, MSI, Corsair, etc.). All payments and public meetup arrangements are coordinated with a parent/guardian off school grounds.
     </div>
   </section>
 
@@ -270,21 +276,21 @@
 
   <section id="request">
     <h2>Request a Free Parts List &amp; Quote</h2>
-    <p class="sub">Fill this out to generate your build request message.</p>
+    <p class="sub">Fill out the form below or email directly at <a class="email-link" href="mailto:shosha.mohamed@outlook.com">shosha.mohamed@outlook.com</a>.</p>
     <form class="card" onsubmit="submitRequest(event)">
       <label for="clientName">Your Name (and Parent/Guardian Name if under 18)</label>
       <input type="text" id="clientName" required placeholder="e.g., Jordan M. (Parent: David M.)" />
-      <label for="contactInfo">Your Contact (Instagram @, Phone, or Email)</label>
-      <input type="text" id="contactInfo" required placeholder="e.g., @jordanplays or jordan@email.com" />
+      <label for="contactInfo">Your Email or Instagram @</label>
+      <input type="text" id="contactInfo" required placeholder="e.g., jordan@email.com or @jordanplays" />
       <label for="budgetTier">Budget, Target Games, and Preferred Look (Black / White / RGB)</label>
       <textarea id="budgetTier" rows="3" required placeholder="e.g., $1,100 total budget, Fortnite + Warzone at 1440p, black case with RGB"></textarea>
-      <button type="submit" class="btn">Create Build Request</button>
+      <button type="submit" class="btn">Email Build Request</button>
       <p id="formStatus" style="margin-top:1rem;color:var(--green);font-weight:600;"></p>
     </form>
   </section>
 
   <footer>
-    &copy; 2026&ndash;2027 MS Custom PCs &bull; Staten Island, NY &bull; Custom PC Assembly &amp; Setup
+    &copy; 2026&ndash;2027 MS Custom PCs &bull; Staten Island, NY &bull; Contact: <a class="email-link" href="mailto:shosha.mohamed@outlook.com">shosha.mohamed@outlook.com</a>
   </footer>
 
   <script>
@@ -299,7 +305,13 @@
     }
     function submitRequest(e) {
       e.preventDefault();
-      document.getElementById("formStatus").textContent = "Request ready! Screenshot this or DM @MSGaming0227 with your budget so we can finalize your parts list.";
+      const name = document.getElementById("clientName").value;
+      const contact = document.getElementById("contactInfo").value;
+      const details = document.getElementById("budgetTier").value;
+      const subject = encodeURIComponent("Custom PC Build Request - " + name);
+      const body = encodeURIComponent("Name / Parent: " + name + "\nContact: " + contact + "\n\nBuild Details:\n" + details);
+      window.location.href = "mailto:shosha.mohamed@outlook.com" + subject + "&body=" + body;
+      document.getElementById("formStatus").textContent = "Opening your email app addressed to shosha.mohamed@outlook.com!";
     }
   </script>
 </body>
