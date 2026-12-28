@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Custom PCs | Staten Island Custom Gaming &amp; Workstation Builds</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --green: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(9, 13, 22, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent-light); }
+    .logo span { color: var(--text); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--text); }
+    .hero {
+      text-align: center;
+      padding: 4.5rem 5% 3.5rem;
+      background: radial-gradient(circle at top, #1e3a8a 0%, var(--bg) 65%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--accent-light);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { max-width: 650px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: #1d4ed8; }
+    section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 5%; }
+    h2 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    .price { font-size: 2rem; font-weight: 800; color: var(--green); margin: 0.5rem 0; }
+    .card ul { list-style: none; margin-top: 1rem; color: var(--muted); }
+    .card ul li { margin-bottom: 0.55rem; padding-left: 1.3rem; position: relative; }
+    .card ul li::before { content: "\2713"; color: var(--green); position: absolute; left: 0; font-weight: 700; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      font-weight: 800;
+      line-height: 28px;
+      margin-bottom: 0.65rem;
+    }
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .result-panel {
+      background: #090d16;
+      border: 1px solid var(--accent-light);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .rules {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">MS <span>CUSTOM PCs</span></div>
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#request">Book a Build</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Staten Island, NY &bull; Custom PC Assembly Service</div>
+    <h1>Want a Custom Gaming PC,<br />Without Risking Expensive Parts?</h1>
+    <p>You pick your budget and games&mdash;I put together your exact parts list, assemble every component cleanly, set up BIOS, Windows, and drivers, and hand you a fully stress-tested PC ready to plug in and play.</p>
+    <a href="#request" class="btn">Get a Free Parts List &amp; Quote</a>
+  </div>
+
+  <section id="how">
+    <h2>How It Works (4 Simple Steps)</h2>
+    <p class="sub">Zero retail markup on parts&mdash;you only pay for your components plus a flat build fee.</p>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Pick Your Budget</h3>
+        <p style="color:#9ca3af;margin-top:0.4rem;">Tell me your budget and favorite games, or send over a parts list you already picked out.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Order Your Parts</h3>
+        <p style="color:#9ca3af;margin-top:0.4rem;">You order the parts directly (or pay 100% of parts upfront with parent approval before ordering).</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Build &amp; Stress-Test</h3>
+        <p style="color:#9ca3af;margin-top:0.4rem;">I assemble the PC, route cables cleanly, enable XMP/EXPO RAM speeds, install Windows/drivers, and test temps.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Safe Local Handoff</h3>
+        <p style="color:#9ca3af;margin-top:0.4rem;">Meet up off school grounds with parent awareness to pick up your finished PC plus all original boxes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Build Service Tiers</h2>
+    <p class="sub">Flat, transparent build fees based on system complexity.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Starter / Esports Build</h3>
+        <div class="price">$125 <span style="font-size:0.9rem;color:#9ca3af;">build fee</span></div>
+        <p style="color:#9ca3af;">Best for $600 &ndash; $1,000 gaming &amp; school PCs</p>
+        <ul>
+          <li>Full CPU, motherboard, RAM, SSD, GPU &amp; PSU install</li>
+          <li>Clean rear-panel cable routing</li>
+          <li>BIOS update + XMP/EXPO memory profile enabled</li>
+          <li>Windows &amp; latest GPU/chipset driver setup</li>
+          <li>30-minute thermal &amp; stability stress test</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color: var(--accent-light);">
+        <h3>Performance / 1440p RGB Build</h3>
+        <div class="price">$175 <span style="font-size:0.9rem;color:#9ca3af;">build fee</span></div>
+        <p style="color:#9ca3af;">Best for $1,000 &ndash; $1,600 builds with AIO liquid cooling</p>
+        <ul>
+          <li>Everything in Starter Build included</li>
+          <li>240mm / 360mm AIO liquid cooler &amp; ARGB hub wiring</li>
+          <li>Custom quiet BIOS fan curve tuning</li>
+          <li>Cinebench &amp; 3DMark benchmark screenshot</li>
+          <li>All original component boxes &amp; spare cables returned</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Enthusiast / VR &amp; 4K Showcase</h3>
+        <div class="price">$225+ <span style="font-size:0.9rem;color:#9ca3af;">build fee</span></div>
+        <p style="color:#9ca3af;">Best for $1,600+ high-wattage &amp; dual-chamber glass rigs</p>
+        <ul>
+          <li>Everything in Performance Build included</li>
+          <li>Showcase cable styling &amp; multi-fan controller setup</li>
+          <li>High-refresh &amp; PCVR (Meta Quest) optimization</li>
+          <li>GPU anti-sag bracket installation</li>
+          <li>30-day assembly workmanship checkup</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rules">
+      <strong>Client &amp; Parent Policy:</strong> Clients pay 100% of component costs upfront (or drop off sealed boxes). Every part keeps its official manufacturer warranty (AMD, Intel, NVIDIA, MSI, Corsair, etc.). All client meetups happen off school property at a safe public or home location with parent approval.
+    </div>
+  </section>
+
+  <section id="calculator">
+    <h2>Instant Build Cost Estimator</h2>
+    <p class="sub">Enter your parts budget to estimate your total build cost.</p>
+    <div class="calc-box">
+      <div>
+        <label for="partsCost">Your Parts Budget ($ USD)</label>
+        <input type="number" id="partsCost" value="1100" min="400" max="5000" step="50" oninput="updateEstimate()" />
+        <label for="coolerType">Cooling &amp; Case Type</label>
+        <select id="coolerType" onchange="updateEstimate()">
+          <option value="air">Standard Air Cooler / Basic Case</option>
+          <option value="aio" selected>AIO Liquid Cooler + Multi-Fan RGB Case</option>
+        </select>
+      </div>
+      <div class="result-panel">
+        <p style="color:#9ca3af;font-size:0.9rem;">Estimated Build Service Fee</p>
+        <div class="price" id="feeDisplay">$175</div>
+        <p id="totalDisplay" style="font-weight:700;">Estimated Total (Parts + Build): $1,275</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <h2>Request a Free Parts List &amp; Quote</h2>
+    <p class="sub">Fill this out to generate your build request message.</p>
+    <form class="card" onsubmit="submitRequest(event)">
+      <label for="clientName">Your Name (and Parent/Guardian Name if under 18)</label>
+      <input type="text" id="clientName" required placeholder="e.g., Jordan M. (Parent: David M.)" />
+      <label for="contactInfo">Your Contact (Instagram @, Phone, or Email)</label>
+      <input type="text" id="contactInfo" required placeholder="e.g., @jordanplays or jordan@email.com" />
+      <label for="budgetTier">Budget, Target Games, and Preferred Look (Black / White / RGB)</label>
+      <textarea id="budgetTier" rows="3" required placeholder="e.g., $1,100 total budget, Fortnite + Warzone at 1440p, black case with RGB"></textarea>
+      <button type="submit" class="btn">Create Build Request</button>
+      <p id="formStatus" style="margin-top:1rem;color:var(--green);font-weight:600;"></p>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2026&ndash;2027 MS Custom PCs &bull; Staten Island, NY &bull; Custom PC Assembly &amp; Setup
+  </footer>
+
+  <script>
+    function updateEstimate() {
+      const parts = parseFloat(document.getElementById("partsCost").value) || 0;
+      const cooler = document.getElementById("coolerType").value;
+      let fee = 125;
+      if (parts >= 1600) fee = 225;
+      else if (parts >= 1000 || cooler === "aio") fee = 175;
+      document.getElementById("feeDisplay").textContent = "$" + fee;
+      document.getElementById("totalDisplay").textContent = "Estimated Total (Parts + Build): $" + (parts + fee).toLocaleString();
+    }
+    function submitRequest(e) {
+      e.preventDefault();
+      document.getElementById("formStatus").textContent = "Request ready! Screenshot this or DM @MSGaming0227 with your budget so we can finalize your parts list.";
+    }
+  </script>
+</body>
+</html>
